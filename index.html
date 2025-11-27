@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Makita Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<div id="toast" class="toast">Item adicionado ao carrinho!</div>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Logo SVG inline (acessível e fácil de customizar) -->
+      <a href="#" class="logo" aria-label="Makita Shop - Página inicial">
+        <svg width="40" height="40" viewBox="0 0 48 48" role="img" aria-hidden="false" focusable="false">
+          <rect width="48" height="48" rx="8" fill="#ff7a2d"></rect>
+          <text x="24" y="28" text-anchor="middle" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">M</text>
+        </svg>
+        <span class="logo-text">Makita Shop</span>
+      </a>
+
+      <div class="header-controls">
+        <label for="search" class="visually-hidden">Buscar produtos</label>
+        <input id="search" class="search" type="search" placeholder="Buscar produtos..." />
+
+        <!-- Botão do Carrinho no canto -->
+        <button id="cart-btn" class="cart-button" aria-haspopup="dialog" aria-controls="cart" aria-expanded="false">
+          🛒 <span id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <h1>Ofertas Makita — Ferramentas de confiança</h1>
+      <p class="lead">Qualidade profissional. Entrega rápida. Pagamento via WhatsApp.</p>
+    </section>
+
+    <section class="container products-section" aria-label="Produtos em destaque">
+      <div class="carousel-controls">
+        <button id="prev" class="carousel-btn" aria-label="Anterior">&larr;</button>
+        <button id="next" class="carousel-btn" aria-label="Próximo">&rarr;</button>
+      </div>
+
+      <!-- Carrossel com scroll-snap (leve e responsivo) -->
+      <div id="carousel" class="carousel" tabindex="0">
+        <!-- cards serão injetados por script.js -->
+      </div>
+
+      <div class="search-hint">
+        <small>Dica: use a busca para filtrar produtos.</small>
+      </div>
+    </section>
+  </main>
+
+  <!-- Carrinho lateral -->
+  <aside id="cart" class="cart" aria-hidden="true" role="dialog" aria-label="Carrinho de compras">
+    <div class="cart-header">
+      <h2>Carrinho</h2>
+      <button id="close-cart" class="close-cart" aria-label="Fechar carrinho">✖</button>
+    </div>
+
+    <div id="cart-items" class="cart-items" aria-live="polite">
+      <!-- itens do carrinho -->
+    </div>
+
+    <div class="cart-footer">
+      <div id="cart-total" class="cart-total">Total: R$ 0,00</div>
+      <button id="checkout" class="checkout-btn">Finalizar Compra via WhatsApp</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Makita Shop © <span id="year"></span> — Todos os direitos reservados</small>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
